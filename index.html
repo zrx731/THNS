@@ -540,7 +540,7 @@ footer{
 .hist-actions{display:flex;gap:10px;flex-wrap:wrap}
 .hist-actions .btn{min-height:44px;padding:10px 18px;font-size:13.5px}
 
-/* ============ 联系反馈 / 模板生成器 ============ */
+/* ============ Bug 反馈表单 ============ */
 .fb-card{
   margin-top:40px;border:1px solid var(--hairline-light);
   background:#fff;border-radius:16px;padding:24px 20px;
@@ -568,11 +568,6 @@ footer{
   background:var(--inkwash);border:1px dashed var(--brand);
   font-size:14px;line-height:1.95;color:var(--text);
   white-space:pre-wrap;word-break:break-word;min-height:60px;
-}
-.fb-issues{margin-top:18px;font-size:14px;color:var(--muted);line-height:1.9}
-.fb-issues a{
-  color:var(--brand-deep);text-decoration:underline;text-underline-offset:3px;
-  min-height:44px;display:inline-flex;align-items:center;
 }
 
 /* ============ 桌面断点 ≥768px ============ */
@@ -941,7 +936,7 @@ footer{
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">遇到 bug 怎么反馈？<span class="faq-arrow" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>去 GitHub 仓库开 Issues，地址是 github.com/zrx731/THNS。说清楚你的机型、系统版本和怎么复现就行。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>直接使用页面上方的 <a href="#feedback" style="color:var(--brand-deep);text-decoration:underline;text-underline-offset:3px">Bug 反馈表单</a>，填好游戏版本、机型与问题描述后点提交即可直投作者邮箱，无需登录 GitHub。</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">灵识那个 AI 能换吗？<span class="faq-arrow" aria-hidden="true">+</span></button>
@@ -1304,50 +1299,6 @@ footer{
   </div>
 </section>
 
-<!-- ===== 联系反馈（含反馈模板生成器，纯前端） ===== -->
-<section class="bg-inkwash" id="contact">
-  <div class="wrap">
-    <div class="head-center reveal">
-      <p class="eyebrow">联系反馈</p>
-      <h2 class="headline">遇到问题？帮你把话写顺</h2>
-      <p class="intro">选好功能模块、写一句你遇到的问题，下面会实时生成一段完整反馈文案；一键复制后，贴到 GitHub Issues 即可。</p>
-    </div>
-    <div class="fb-card reveal">
-      <div class="fb-field">
-        <label for="fbModule">功能模块</label>
-        <select id="fbModule">
-          <option value="灵识对谈/悟道抉择">灵识对谈 / 悟道抉择</option>
-          <option value="秘境探索">秘境探索</option>
-          <option value="战斗">战斗</option>
-          <option value="渡劫与心魔">渡劫与心魔</option>
-          <option value="道途抉择">道途抉择</option>
-          <option value="丹药/丹道配比">丹药 / 丹道配比</option>
-          <option value="官网下载/页面">官网下载 / 页面</option>
-        </select>
-      </div>
-      <div class="fb-field">
-        <label for="fbCommon">常见问题（可选，选中自动回填到下方描述）</label>
-        <select id="fbCommon">
-          <option value="">不选 / 我自己写</option>
-          <option value="界面错乱或文字异常">界面错乱 / 文字异常</option>
-          <option value="功能无响应或闪退">功能无响应 / 闪退</option>
-          <option value="数值或平衡问题">数值 / 平衡问题</option>
-          <option value="其他问题">其他</option>
-        </select>
-      </div>
-      <div class="fb-field">
-        <label for="fbDesc">问题状况</label>
-        <textarea id="fbDesc" placeholder="请描述遇到的问题"></textarea>
-      </div>
-      <div class="fb-actions">
-        <button class="btn btn-primary" type="button" id="fbCopy">复制反馈文案</button>
-      </div>
-      <div class="fb-out" id="fbOut" aria-live="polite"></div>
-      <p class="fb-issues">准备好后，<a href="https://github.com/zrx731/THNS/issues" target="_blank" rel="noopener">点击前往 GitHub Issues 提交反馈</a>。</p>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <!-- ===== 页脚 ===== -->
@@ -1364,7 +1315,7 @@ footer{
       <li><a href="#faq">常见问题</a></li>
       <li><a href="#changelog">更新日志</a></li>
       <li><a href="#history">历史版本</a></li>
-      <li><a href="#contact">联系反馈</a></li>
+      <li><a href="#feedback">Bug 反馈</a></li>
       <li><a href="#download">下载与关于</a></li>
     </ul>
     <p class="foot-fine">
@@ -1489,57 +1440,6 @@ footer{
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
-
-  /* ---- 反馈模板生成器：实时生成 + 一键复制（clipboard 优先，execCommand 降级） ---- */
-  var fbModule = document.getElementById('fbModule');
-  var fbCommon = document.getElementById('fbCommon');
-  var fbDesc = document.getElementById('fbDesc');
-  var fbOut = document.getElementById('fbOut');
-  var fbCopy = document.getElementById('fbCopy');
-  function fbBuild(){
-    if (!fbModule || !fbDesc || !fbOut) return;
-    var desc = (fbDesc.value || '').trim();
-    if (!desc) desc = '（在此补充你遇到的具体问题，以及是怎么操作时出现的）';
-    fbOut.textContent = '【功能模块】' + fbModule.value +
-      '\n【问题状况】' + desc +
-      '\n【设备版本】此处可补充设备型号与系统版本';
-  }
-  function fbLegacyCopy(done){
-    var ta = document.createElement('textarea');
-    ta.value = fbOut.textContent;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-      done();
-    } catch (e) {
-      showToast('复制失败，请手动选中下方文案复制');
-    }
-    document.body.removeChild(ta);
-  }
-  if (fbModule && fbDesc && fbOut && fbCopy) {
-    fbModule.addEventListener('change', fbBuild);
-    fbDesc.addEventListener('input', fbBuild);
-    fbCommon.addEventListener('change', function(){
-      if (fbCommon.value) {
-        fbDesc.value = fbCommon.value + '：';
-        fbDesc.focus();
-      }
-      fbBuild();
-    });
-    fbCopy.addEventListener('click', function(){
-      var text = fbOut.textContent;
-      var done = function(){ showToast('复制成功，请粘贴到下方反馈入口'); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(function(){ fbLegacyCopy(done); });
-      } else {
-        fbLegacyCopy(done);
-      }
-    });
-    fbBuild();
-  }
 
   /* ---- Bug 反馈：Web3Forms 直投邮箱，AJAX 不跳转 ---- */
   var bugForm = document.getElementById('bugForm');

@@ -643,7 +643,7 @@ footer{
       <li><a href="#lingshi">灵识</a></li>
       <li><a href="#philosophy">理念</a></li>
       <li><a href="#faq">问答</a></li>
-      <li><a href="#contact">反馈</a></li>
+      <li><a href="#feedback">反馈</a></li>
       <li><a href="#download">下载</a></li>
     </ul>
     <a class="nav-cta" href="#download">下载</a>
@@ -657,7 +657,7 @@ footer{
       <li><a href="#lingshi">灵识</a></li>
       <li><a href="#philosophy">理念</a></li>
       <li><a href="#faq">问答</a></li>
-      <li><a href="#contact">反馈</a></li>
+      <li><a href="#feedback">反馈</a></li>
       <li><a href="#download">下载</a></li>
     </ul>
   </nav>
@@ -1273,6 +1273,37 @@ footer{
   </div>
 </section>
 
+<!-- ===== Bug 反馈（Web3Forms 直投邮箱，AJAX 不跳转） ===== -->
+<section class="bg-paper2" id="feedback">
+  <div class="wrap">
+    <div class="head-center reveal">
+      <p class="eyebrow">Bug 反馈</p>
+      <h2 class="headline">遇到 Bug？直接写给我</h2>
+      <p class="intro">填好下面的问题描述，点提交即可送达作者邮箱。页面不跳转、不刷新，提交结果会就地提示。</p>
+    </div>
+    <div class="fb-card reveal">
+      <form id="bugForm" novalidate>
+        <div class="fb-field">
+          <label for="bugVersion">游戏版本</label>
+          <input type="text" id="bugVersion" name="version" value="0.0.28" style="width:100%;min-height:44px;border:1px solid var(--hairline-light);border-radius:10px;background:var(--paper);color:var(--text);font-family:inherit;font-size:14.5px;line-height:1.8;padding:10px 12px;box-sizing:border-box" />
+        </div>
+        <div class="fb-field">
+          <label for="bugDevice">手机机型与系统版本（可选）</label>
+          <input type="text" id="bugDevice" name="device" placeholder="例：小米 14 / Android 14" style="width:100%;min-height:44px;border:1px solid var(--hairline-light);border-radius:10px;background:var(--paper);color:var(--text);font-family:inherit;font-size:14.5px;line-height:1.8;padding:10px 12px;box-sizing:border-box" />
+        </div>
+        <div class="fb-field">
+          <label for="bugMessage">问题描述（必填）</label>
+          <textarea id="bugMessage" name="message" placeholder="请说明：你在做什么操作时出现了什么现象，期望是什么" style="min-height:120px;resize:vertical"></textarea>
+        </div>
+        <div class="fb-actions">
+          <button class="btn btn-primary" type="submit" id="bugSubmit">提交反馈</button>
+        </div>
+        <div class="fb-out" id="bugStatus" aria-live="polite" style="margin-top:18px;min-height:0;background:transparent;border:none;padding:0"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 联系反馈（含反馈模板生成器，纯前端） ===== -->
 <section class="bg-inkwash" id="contact">
   <div class="wrap">
@@ -1508,6 +1539,69 @@ footer{
       }
     });
     fbBuild();
+  }
+
+  /* ---- Bug 反馈：Web3Forms 直投邮箱，AJAX 不跳转 ---- */
+  var bugForm = document.getElementById('bugForm');
+  var bugStatus = document.getElementById('bugStatus');
+  var bugSubmit = document.getElementById('bugSubmit');
+  if (bugForm && bugStatus && bugSubmit) {
+    bugForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var version = document.getElementById('bugVersion');
+      var device = document.getElementById('bugDevice');
+      var message = document.getElementById('bugMessage');
+      // 前端必填校验
+      if (!version || !version.value.trim()) {
+        showToast('请填写游戏版本');
+        if (version) version.focus();
+        return;
+      }
+      if (!message || !message.value.trim()) {
+        showToast('请填写问题描述');
+        if (message) message.focus();
+        return;
+      }
+      bugSubmit.disabled = true;
+      bugStatus.style.background = 'var(--inkwash)';
+      bugStatus.style.border = '1px dashed var(--brand)';
+      bugStatus.style.padding = '16px 18px';
+      bugStatus.style.color = 'var(--text)';
+      bugStatus.textContent = '提交中…';
+
+      var ver = version.value.trim();
+      var payload = {
+        access_key: 'bfbf68b4-491a-4431-a4de-b8b2ddfccf4e',
+        cc: 'zrx13521925360@gmail.com',
+        _subject: '【道心衍灵 Bug 反馈】v' + ver,
+        from_name: '道心衍灵玩家',
+        version: ver,
+        device: (device && device.value.trim()) ? device.value.trim() : '',
+        message: message.value.trim()
+      };
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function(res){ return res.json(); })
+        .then(function(data){
+          if (data && data.success) {
+            bugStatus.textContent = '反馈已收到，感谢支持';
+            bugForm.reset();
+            if (version) version.value = '0.0.28';
+          } else {
+            bugStatus.textContent = '提交失败，请稍后重试';
+          }
+        })
+        .catch(function(){
+          bugStatus.textContent = '提交失败，请稍后重试';
+        })
+        .finally(function(){
+          bugSubmit.disabled = false;
+        });
+    });
   }
 })();
 </script>

@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   downloadUrl: "https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk",
   releasePage: "https://github.com/zrx731/THNS/releases/tag/v0.0.33",
   apkFile: "THNS-0.0.33-release.apk",
-  downloadMirrors: [],
+  downloadMirrors: ["https://ghproxy.io/", "https://ghfast.top/"],
   nextVersion: "0.0.34",
   nextChangelog: "",
   updatedAt: "2026-11-06"
@@ -1342,10 +1342,14 @@ body{animation:thns-pg-fade .42s ease-out both}
       <div class="spec-row"><dt>技术栈</dt><dd>Kotlin · Jetpack Compose · OpenGL ES · 端侧 llama.cpp</dd></div>
     </dl>
     <div class="apk-note reveal">
-      <p>点击下方按钮直接下载安卓 APK 安装包（GitHub Release 官方资产，525,026,519 字节，SHA-256 与包体信息见变更说明）。游戏为纯本地运行的单机应用，下载后拷入安卓设备（或在手机上直接打开）即可安装。</p>
+      <p>点击下方按钮下载安卓 APK 安装包（GitHub Release 官方资产，525,026,519 字节，SHA-256 与包体信息见变更说明），提供国内加速镜像与官方直链两种方式。游戏为纯本地运行的单机应用，下载后拷入安卓设备（或在手机上直接打开）即可安装。</p>
       <div class="apk-actions">
-        <a class="btn btn-primary" data-download="latest" href="https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">下载 APK（0.0.33）</a>
+        <a class="btn btn-primary" data-mirror="latest" href="https://ghproxy.io/https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">国内加速下载</a>
+        <a class="btn btn-ghost" data-download="latest" href="https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">GitHub 官方下载</a>
         <a class="btn btn-ghost" href="https://github.com/zrx731/THNS/releases/tag/v0.0.33" target="_blank" rel="noopener">Release 页面</a>
+      </div>
+      <div class="mirror-block">
+        <p class="mirror-hint">国内公共加速通道经第三方镜像转发 GitHub Release 资产；遇失效或限速请改用 GitHub 官方直链。</p>
       </div>
     </div>
 
@@ -1365,8 +1369,8 @@ body{animation:thns-pg-fade .42s ease-out both}
               <span class="hist-arrow" aria-hidden="true">+</span>
             </button>
             <div class="hist-actions">
-              <a class="btn btn-primary" data-download="THNS-0.0.33.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">直接下载</a>
-              <span class="btn btn-ghost" style="opacity:.55;cursor:default" aria-disabled="true">最新版本</span>
+              <a class="btn btn-primary" data-mirror="THNS-0.0.33.apk" href="https://ghproxy.io/https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">加速下载</a>
+              <a class="btn btn-ghost" data-download="THNS-0.0.33.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">官方</a>
             </div>
           </div>
           <div class="hist-body"><div class="hist-body-inner">
@@ -1381,8 +1385,8 @@ body{animation:thns-pg-fade .42s ease-out both}
               <span class="hist-arrow" aria-hidden="true">+</span>
             </button>
             <div class="hist-actions">
-              <a class="btn btn-primary" data-download="THNS-0.0.32.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.32/THNS-0.0.32-release.apk">直接下载</a>
-              <span class="btn btn-ghost" style="opacity:.55;cursor:default" aria-disabled="true">已被取代</span>
+              <a class="btn btn-primary" data-mirror="THNS-0.0.32.apk" href="https://ghproxy.io/https://github.com/zrx731/THNS/releases/download/v0.0.32/THNS-0.0.32-release.apk">加速下载</a>
+              <a class="btn btn-ghost" data-download="THNS-0.0.32.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.32/THNS-0.0.32-release.apk">官方</a>
             </div>
           </div>
           <div class="hist-body"><div class="hist-body-inner">
@@ -1397,7 +1401,8 @@ body{animation:thns-pg-fade .42s ease-out both}
               <span class="hist-arrow" aria-hidden="true">+</span>
             </button>
             <div class="hist-actions">
-              <a class="btn btn-primary" data-download="THNS-0.0.31.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">直接下载</a>
+              <a class="btn btn-primary" data-mirror="THNS-0.0.31.apk" href="https://ghproxy.io/https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">加速下载</a>
+              <a class="btn btn-ghost" data-download="THNS-0.0.31.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">官方</a>
             </div>
           </div>
           <div class="hist-body"><div class="hist-body-inner">
@@ -1509,10 +1514,15 @@ body{animation:thns-pg-fade .42s ease-out both}
     "THNS-0.0.32.apk": GH_DOWNLOAD + "/v0.0.32/THNS-0.0.32-release.apk",
     "THNS-0.0.31.apk": GH_DOWNLOAD + "/v0.0.31/THNS-0.0.31-release.apk"
   };
+  var MIRROR_PREFIX = "https://ghproxy.io/";
   function ghAssetUrl(spec) { return GH_ASSETS[spec] || GH_ASSETS["latest"]; }
   document.querySelectorAll("a[data-download]").forEach(function (a) {
     var spec = a.getAttribute("data-download") || "latest";
     a.href = ghAssetUrl(spec);
+  });
+  document.querySelectorAll("a[data-mirror]").forEach(function (a) {
+    var spec = a.getAttribute("data-mirror") || "latest";
+    a.href = MIRROR_PREFIX + ghAssetUrl(spec);
   });
   /* ---- 滚动入场 reveal：仅在支持 IO 且非 reduced-motion 时启用（默认元素全部可见） ---- */
   if (supportsIO && !reduceMotion) {

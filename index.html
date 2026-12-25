@@ -471,6 +471,24 @@ section{padding:64px 0}
   padding-left:16px;position:relative;
 }
 .cl-body li::before{content:"·";position:absolute;left:4px;color:var(--cinnabar)}
+/* ============ 更早版本档案（原生 details 折叠，无外部依赖） ============ */
+.cl-archive{margin-top:26px}
+.cl-archive>summary{
+  width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  padding:10px 12px;margin:0 -8px;min-height:44px;cursor:pointer;list-style:none;
+  font-family:var(--serif);font-size:16px;letter-spacing:.06em;color:var(--brand-deep);
+  border:1px dashed var(--brand);border-radius:10px;background:var(--brand-soft);
+  transition:background .2s ease;
+}
+.cl-archive>summary:hover{background:rgba(58,107,86,.16)}
+.cl-archive>summary::-webkit-details-marker{display:none}
+.cl-archive-hint{font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:.04em;margin-left:auto}
+.cl-archive-arrow{margin-left:4px;flex:none;color:var(--cinnabar);font-size:18px;transition:transform .3s ease}
+.cl-archive[open] .cl-archive-arrow{transform:rotate(45deg)}
+.cl-archive-label-open{display:none}
+.cl-archive[open] .cl-archive-label-open{display:inline}
+.cl-archive[open] .cl-archive-label-closed{display:none}
+.cl-archive-body{margin-top:22px}
 
 /* ============ 下载 / 关于 ============ */
 .spec-table{
@@ -1073,6 +1091,14 @@ body{animation:thns-pg-fade .42s ease-out both}
         </ul>
         </div></div>
       </div>
+      <details class="cl-archive">
+        <summary class="cl-archive-summary">
+          <span class="cl-archive-label-closed">展开更早版本档案</span>
+          <span class="cl-archive-label-open">收起更早版本档案</span>
+          <span class="cl-archive-hint">v0.0.30 及更早</span>
+          <span class="cl-archive-arrow" aria-hidden="true">+</span>
+        </summary>
+        <div class="cl-archive-body">
       <div class="cl-item reveal">
         <button class="cl-head" type="button" aria-expanded="false">
           <span class="cl-ver">v0.0.30</span>
@@ -1295,6 +1321,8 @@ body{animation:thns-pg-fade .42s ease-out both}
         </ul>
         </div></div>
       </div>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -1552,6 +1580,12 @@ body{animation:thns-pg-fade .42s ease-out both}
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
+  var archiveDetails = document.querySelector('.cl-archive');
+  if (archiveDetails) {
+    archiveDetails.addEventListener('toggle', function(){
+      archiveDetails.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('is-visible'); });
+    });
+  }
 
   /* ---- Bug 反馈：Web3Forms 直投邮箱，AJAX 不跳转 ---- */
   var bugForm = document.getElementById('bugForm');

@@ -5,7 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>道心衍灵 · 国风仙侠版 — 安卓单机修仙游戏</title>
 <meta name="description" content="道心衍灵（Tao Heart Nurture Spirit）：纯 3D 国风仙侠世界、端侧灵识 AI、悟道修心的安卓单机修仙游戏。" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316241e'/%3E%3Cpath d='M7 22 L13 11 L18 18 L21 14 L25 22 Z' fill='none' stroke='%23c09a4e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='9' r='2.2' fill='%233e7d6b'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg?v=3" />
+<link rel="apple-touch-icon" href="/assets/icon.svg?v=3" />
+<script>
+/* 站点单一配置：换托管/换下载源只改这里；与 version.json 字段保持一致 */
+window.SITE_CONFIG = {
+  version: "0.0.33",
+  versionCode: 33,
+  downloadUrl: "https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk",
+  releasePage: "https://github.com/zrx731/THNS/releases/tag/v0.0.33",
+  apkFile: "THNS-0.0.33-release.apk",
+  downloadMirrors: [],
+  nextVersion: "0.0.34",
+  nextChangelog: "",
+  updatedAt: "2026-11-06"
+};
+</script>
 <style>
 /* ============ 基础与变量（移动优先，先为 375px 写） ============ */
 :root{
@@ -610,6 +625,48 @@ footer{
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ============ 弹性按钮 + 页面过渡 ============ */
+@view-transition{navigation:auto}
+@keyframes thns-pg-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes thns-pg-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+::view-transition-old(root){animation:thns-pg-out .3s ease-in both}
+::view-transition-new(root){animation:thns-pg-in .45s cubic-bezier(.22,.68,.35,1) both}
+@keyframes thns-pg-fade{from{opacity:0}to{opacity:1}}
+body{animation:thns-pg-fade .42s ease-out both}
+/* 按钮一律走弹性回弹：用独立的 translate/scale 属性，避免和已有 transform 动画打架 */
+.btn,.faq-q,.cl-head,.hist-head,.nav-toggle,.tab-btn{
+  transition:translate .42s cubic-bezier(.34,1.6,.5,1),scale .42s cubic-bezier(.34,1.6,.5,1),box-shadow .35s ease,background-color .25s ease,color .25s ease,border-color .25s ease;
+  will-change:translate,scale
+}
+.btn:hover{translate:0 -3px;scale:1.035;box-shadow:0 12px 26px rgba(23,32,27,.14)}
+.btn:active{translate:0 0;scale:.94;transition-duration:.1s;box-shadow:0 3px 10px rgba(23,32,27,.1)}
+.faq-q:hover,.cl-head:hover,.hist-head:hover{translate:0 -2px;box-shadow:0 8px 18px rgba(23,32,27,.1)}
+.faq-q:active,.cl-head:active,.hist-head:active{translate:0 0;scale:.985;transition-duration:.1s}
+.nav-toggle:hover{scale:1.09}
+.nav-toggle:active{scale:.92;transition-duration:.1s}
+/* ============ 屏间层次：视口上下渐隐遮罩 ============ */
+.edge-mask{
+  position:fixed;left:0;right:0;pointer-events:none;z-index:60;
+  background:var(--paper);
+  opacity:0;transition:opacity .4s ease;
+}
+.edge-mask.top{
+  top:0;height:78px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.62) 42%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.62) 42%,rgba(0,0,0,0) 100%);
+}
+.edge-mask.bottom{
+  bottom:0;height:104px;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.58) 40%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.58) 40%,rgba(0,0,0,0) 100%);
+}
+.sec-fade{will-change:opacity,transform}
+@media (prefers-reduced-motion:reduce){
+  body{animation:none}
+  .btn,.faq-q,.cl-head,.hist-head,.nav-toggle,.tab-btn{transition:none}
+  .edge-mask{display:none}
+}
 </style>
 </head>
 <body>
@@ -675,14 +732,23 @@ footer{
     <h1>道心衍灵</h1>
     <p class="hero-en">Tao Heart Nurture Spirit</p>
     <p class="hero-lead">
-      纯 3D 国风仙侠世界，安卓单机运行。端侧灵识 AI 陪你悟道推演、自由对谈；
-      不联网、无排行，存档只留在本机。
+      纯 3D 国风仙侠世界，安卓单机运行。端侧灵识 AI 提供悟道推演与自由对谈；
+      不联网、无排行，存档仅保留在本机。
     </p>
     <div class="hero-btns">
-      <a class="btn btn-primary" href="#download">下载 v0.0.31</a>
+      <a class="btn btn-primary" href="#download">下载 v0.0.33</a>
       <a class="btn btn-ghost" href="play.html">玩法介绍</a>
       <a class="btn btn-ghost" href="#features">了解特色</a>
     </div>
+  </div>
+</section>
+
+<!-- ===== 公告 ===== -->
+<section id="announce" aria-label="公告" style="padding:22px 0;border-bottom:1px solid var(--hairline-light)">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;text-align:center">
+    <p class="eyebrow" style="margin:0">公告</p>
+    <span class="cl-ver">1.0.0.1</span>
+    <p style="margin:0">新增3D</p>
   </div>
 </section>
 
@@ -691,8 +757,8 @@ footer{
   <div class="wrap">
     <div class="head-center reveal">
       <p class="eyebrow">核心特色</p>
-      <h2 class="headline">这游戏到底玩什么</h2>
-      <p class="intro">安卓单机、纯 3D 国风仙侠、端侧灵识 AI、存档只在本地——下面四件事，是这款游戏的全部玩法。</p>
+      <h2 class="headline">核心玩法构成</h2>
+      <p class="intro">安卓单机、纯 3D 国风仙侠、端侧灵识 AI、存档仅在本机，以下四项构成游戏的全部玩法。</p>
     </div>
     <div class="cards stagger">
       <div class="reveal"><article class="card">
@@ -707,21 +773,21 @@ footer{
           <svg viewBox="0 0 24 24"><path d="M12 3c-3 3-6 5-6 9a6 6 0 0 0 12 0c0-4-3-6-6-9Z"/><path d="M9.5 14.5c1 1.5 4 1.5 5 0"/></svg>
         </div>
         <h3>端侧灵识 AI</h3>
-        <p>内置端侧大语言模型（<strong>llama.cpp</strong>）：Qwen1.5-0.5B 兜底，免下载、开箱即用，也可以进游戏下载更大的模型。灵识能陪你悟道推演、自由对谈，会记住你们聊过的话——<strong>它只陪伴，不替你作决定</strong>。</p>
+        <p>内置端侧大语言模型（<strong>llama.cpp</strong>）：由 Qwen1.5-0.5B 作为兜底，无需下载即可使用；也可在游戏内下载更大的模型。灵识可提供悟道推演与自由对谈，并记录此前的对话内容，<strong>仅作陪伴，不代替玩家作出决定</strong>。</p>
       </article></div>
       <div class="reveal"><article class="card">
         <div class="card-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.5l3 2.5"/></svg>
         </div>
         <h3>悟道体系</h3>
-        <p>核心玩法是悟道：观想推演、心境抉择、道途修行。没有战力条，没有排行榜，修行进度由你每一次的选择决定。</p>
+        <p>核心玩法为悟道：观想推演、心境抉择、道途修行。不设战力条与排行榜，修行进度取决于玩家的每一次选择。</p>
       </article></div>
       <div class="reveal"><article class="card">
         <div class="card-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 3.5 L20 7v5c0 4.5-3.5 7.5-8 8.5C7.5 19.5 4 16.5 4 12V7Z"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
         <h3>单人单机闭环</h3>
-        <p>全程纯本地运行，没有在线服务器，存档只保存在本机。不上传任何数据，断网也能正常玩。</p>
+        <p>全程纯本地运行，无在线服务器，存档仅保存在本机。不上传任何数据，断网亦可正常游玩。</p>
       </article></div>
     </div>
   </div>
@@ -733,33 +799,33 @@ footer{
     <div class="head-center reveal">
       <p class="eyebrow">玩法全貌</p>
       <h2 class="headline">一局是怎么转起来的</h2>
-      <p class="intro">没有每日任务，没有体力条。你坐下来，从入道开始，一圈一圈走，走到想停为止。</p>
+      <p class="intro">不设每日任务与体力限制。从入道开始，按观想、抉择、修行的顺序循环推进，节奏由玩家自行掌握。</p>
     </div>
     <div class="steps5 stagger">
       <div class="reveal"><article class="step5">
         <p class="step5-num">第一步</p>
         <h3>开局入道</h3>
-        <p>我建一个角色，选一条初始的路，走进这个 3D 的仙侠世界。没有长动画逼着我跳，就是站定，先看一眼四周。</p>
+        <p>创建角色并选择初始道途，进入 3D 仙侠世界。不设强制过场，进入后即可观察所处环境。</p>
       </article></div>
       <div class="reveal"><article class="step5">
         <p class="step5-num">第二步</p>
         <h3>观想推演</h3>
-        <p>遇到一道意境，我先自己静下来想。想不明白，灵识在旁边陪我往下推，把模糊的一团道理掰开，讲给我听。</p>
+        <p>遇到意境时先自行观想；若难以推进，灵识可协助拆解其中道理，仅作解释，不代替判断。</p>
       </article></div>
       <div class="reveal"><article class="step5">
         <p class="step5-num">第三步</p>
         <h3>心境抉择</h3>
-        <p>岔路口到了，两边都说得通。我选一边，这个取舍就记进我的心境里——以后某个时候，它还会冒出来。</p>
+        <p>道途出现分岔时，取舍由玩家自行作出；该选择记入心境，并在后续内容中产生回响。</p>
       </article></div>
       <div class="reveal"><article class="step5">
         <p class="step5-num">第四步</p>
         <h3>道途修行</h3>
-        <p>选完接着走，观想、抉择再轮一圈。没有经验条在涨，我能察觉到的变化，是自己心里那些东西慢慢多了。</p>
+        <p>作出抉择后继续前行，观想与抉择循环往复。不设经验条，变化体现在心境记录的累积。</p>
       </article></div>
       <div class="reveal"><article class="step5">
         <p class="step5-num">第五步</p>
         <h3>传承轮回</h3>
-        <p>这一局走到头，可以重新来过。不是从零开始，上一局想过的、选过的，会跟着我进下一局。</p>
+        <p>一局结束后可重新入道。此前的心境与抉择会延续至下一局，并非从零开始。</p>
       </article></div>
     </div>
   </div>
@@ -771,23 +837,23 @@ footer{
     <div class="head-center reveal">
       <p class="eyebrow">悟道体系</p>
       <h2 class="headline">修行不在数值，在心境</h2>
-      <p class="intro">道途分三步：先观想，再抉择，后修行。每一步都由你亲手完成，灵识只在旁边对话、推演。</p>
+      <p class="intro">道途分三步：先观想，再抉择，后修行。每一步均由玩家自行完成，灵识仅提供对话与推演。</p>
     </div>
     <div class="dao-steps stagger">
       <div class="reveal"><article class="dao-step">
         <p class="dao-num">壹</p>
         <h3>观想推演</h3>
-        <p>面对一道意境，先静下来观想。灵识在旁边陪你推演其中的道理——它负责解释，不替你代劳。</p>
+        <p>面对意境时先行观想，灵识协助推演其中道理，仅负责解释，不代替玩家决策。</p>
       </article></div>
       <div class="reveal"><article class="dao-step">
         <p class="dao-num">贰</p>
         <h3>心境抉择</h3>
-        <p>岔路口没有标准答案。每一次取舍都会记入你的心境，由你自己承担。</p>
+        <p>分岔处不设标准答案，每一次取舍均记入心境，由玩家自行承担。</p>
       </article></div>
       <div class="reveal"><article class="dao-step">
         <p class="dao-num">叁</p>
         <h3>道途修行</h3>
-        <p>观想、抉择、修行，三者循环往复。游戏不设战力数字，进度只跟着你的选择走。</p>
+        <p>观想、抉择、修行三者循环往复。游戏不设战力数值，进度取决于玩家的选择。</p>
       </article></div>
     </div>
   </div>
@@ -798,34 +864,34 @@ footer{
   <div class="wrap">
     <div class="head-center reveal">
       <p class="eyebrow">灵识 AI</p>
-      <h2 class="headline">它住在你手机里，不上云</h2>
-      <p class="intro">灵识是跑在你手机本地的端侧大模型。它能陪你聊天、推演、记事，但永远不会替你拿主意。</p>
+      <h2 class="headline">端侧运行，数据不出本机</h2>
+      <p class="intro">灵识为在本机运行的端侧大模型，可提供对话、推演与记忆功能，但不代替玩家作出决定。</p>
     </div>
     <div class="lingshi-cards stagger">
       <div class="reveal"><article class="lingshi-card">
         <h3>悟道推演</h3>
-        <p>观想的时候卡住了，把意境丢给它。它顺着你的思路往下推，把一团模糊的想法理顺、拆开，讲给你听。</p>
+        <p>观想受阻时，可将意境交由灵识推演；它会沿既有思路展开，帮助梳理其中的逻辑。</p>
       </article></div>
       <div class="reveal"><article class="lingshi-card">
         <h3>自由对谈</h3>
-        <p>不聊修行也行。论道、闲聊，或者问它一些本来就没答案的问题，它都接得住。语气是一个陪你坐着的人，不是客服。</p>
+        <p>除修行话题外，亦可论道或随谈。语气如友伴，不采用客服式应答。</p>
       </article></div>
       <div class="reveal"><article class="lingshi-card">
         <h3>记忆陪伴</h3>
-        <p>它记得你们之前聊过什么。上次说到哪儿、你卡在哪个意境，下次打开还在，不用从头再讲一遍。</p>
+        <p>灵识记录此前的对话内容，再次进入时可续接之前的话题，无需重复说明。</p>
       </article></div>
     </div>
     <div class="lingshi-do reveal">
       <h3>它不做什么</h3>
       <ul>
-        <li>不替你做选择——岔路口的决定，永远是你自己下的</li>
-        <li>不代练、不托管——没有“一键修行”，它不动手</li>
-        <li>不替你把题做完——它陪你想、陪你推，那一步终究是你迈</li>
-        <li>不上传你的对谈——说过的话，只留在这台手机上</li>
+        <li>不代替玩家作出选择：道途分岔的决定由玩家自行作出</li>
+        <li>不代练、不托管：不设“一键修行”，不执行玩家操作</li>
+        <li>不代为完成抉择：仅协助推演，最终一步仍由玩家完成</li>
+        <li>不上传对话内容：记录仅保存在本机</li>
       </ul>
     </div>
     <div class="lingshi-fact reveal">
-      内置 <strong>Qwen1.5-0.5B</strong> 兜底，装好就能用，不用额外下载；游戏内也可以下载更大的模型，换不换随你。全部经 <strong>llama.cpp</strong> 在端侧运行，不联网、不上传任何数据，对谈记录只在本机。
+      内置 <strong>Qwen1.5-0.5B</strong> 作为兜底模型，安装后即可使用，无需额外下载；也可在游戏内下载更大的模型。全部经 <strong>llama.cpp</strong> 端侧运行，不联网、不上传任何数据，对话记录仅保存在本机。
     </div>
   </div>
 </section>
@@ -835,29 +901,29 @@ footer{
   <div class="wrap">
     <div class="head-center reveal">
       <p class="eyebrow">画面与表现</p>
-      <h2 class="headline">画面走的是素的路子</h2>
-      <p class="intro">三条事实，不多说。</p>
+      <h2 class="headline">画面风格与表现</h2>
+      <p class="intro">以下三点为画面表现的基本设定。</p>
     </div>
     <div class="viz-list reveal">
       <div class="viz-row">
         <span class="viz-num">其一</span>
         <div>
           <h3>3D 渲染</h3>
-          <p>固定俯视角的 3D 国风仙侠世界，用 <strong>Kotlin、Jetpack Compose 与 OpenGL ES</strong> 在你设备上实时画出来，每一帧都不在服务器上。</p>
+          <p>固定俯视角的 3D 国风仙侠世界，由 <strong>Kotlin、Jetpack Compose 与 OpenGL ES</strong> 在设备端实时渲染，每一帧均在本地生成。</p>
         </div>
       </div>
       <div class="viz-row">
         <span class="viz-num">其二</span>
         <div>
           <h3>国风美学</h3>
-          <p>颜色压得很稳——深墨、宣纸、黛青、朱砂，不抢戏。构图走写意的路子，不靠堆特效撑场面。</p>
+          <p>配色以深墨、宣纸、黛青、朱砂为主，克制内敛；构图取写意，不以特效堆叠取胜。</p>
         </div>
       </div>
       <div class="viz-row">
         <span class="viz-num">其三</span>
         <div>
           <h3>性能与离线</h3>
-          <p>全程端侧运行，没有在线服务器。断了网照样进游戏，灵识照样陪你推演。</p>
+          <p>全程端侧运行，无在线服务器；断网状态下仍可进入游戏并使用灵识推演。</p>
         </div>
       </div>
     </div>
@@ -869,34 +935,34 @@ footer{
   <div class="wrap">
     <div class="head-center reveal">
       <p class="eyebrow">设计理念</p>
-      <h2 class="headline">五条红线，先说好什么不做</h2>
-      <p class="intro">动手开发之前，先把“什么不做”定下来。下面五条，开发期间一直守着。</p>
+      <h2 class="headline">设计红线：明确不做的五件事</h2>
+      <p class="intro">开发初期即确立以下五条边界，并在整个开发过程中遵守。</p>
     </div>
     <div class="redlines">
       <div class="redline reveal">
         <span class="redline-glyph forbid">禁</span>
-        <div><h3>机械重复点击</h3><p>没有无穷无尽的点点点刷材料，每一次操作都对应明确的玩法。</p></div>
+        <div><h3>机械重复点击</h3><p>不设重复刷取资源的循环，每一次操作均对应明确玩法。</p></div>
       </div>
       <div class="redline reveal">
         <span class="redline-glyph forbid">禁</span>
-        <div><h3>自动托管</h3><p>不设挂机托管，角色不会自己练级。修行必须亲手进行，游戏不代劳。</p></div>
+        <div><h3>自动托管</h3><p>不设挂机与托管，角色不会自行成长；修行须由玩家亲自完成。</p></div>
       </div>
       <div class="redline reveal">
         <span class="redline-glyph forbid">禁</span>
-        <div><h3>数值战力碾压</h3><p>没有等级榜，没有战力数值。强弱不由数字决定，游戏只记录你的心境。</p></div>
+        <div><h3>数值战力碾压</h3><p>不设等级榜与战力数值，强弱不由数字衡量，游戏仅记录心境。</p></div>
       </div>
       <div class="redline reveal">
         <span class="redline-glyph keep">守</span>
-        <div><h3>单人单机闭环</h3><p>不设在线服务器，没有联网排行，存档只在本机。</p></div>
+        <div><h3>单人单机闭环</h3><p>不设在线服务器与联网排行，存档仅保存在本机。</p></div>
       </div>
       <div class="redline reveal">
         <span class="redline-glyph keep">守</span>
-        <div><h3>AI 纯陪伴</h3><p>灵识会聊天、会推演、会记住你说过的话，但永远不会替你做选择。</p></div>
+        <div><h3>AI 纯陪伴</h3><p>灵识可对话、可推演并记录对话内容，但不代替玩家作出选择。</p></div>
       </div>
     </div>
     <div class="player-words reveal">
-      <p>做这个游戏的时候，我一直在想一件事：修仙游戏为什么非得用战力数字说话。升级、刷装备、打榜——这套东西我熟，但它把“修行”硬生生做成了“肝”。我不想做那个。</p>
-      <p>所以这里没有等级，没有伤害数字，灵识也只在旁边陪你，不动手。单机、断网、存档只在你手机上，不是为了酷，是想让你玩的时候没人催、没人比、也没人在后台看着。坐半小时就半小时，放一周再回来，它还在原地等你。</p>
+      <p>修仙类游戏长期以战力数值作为核心表达，升级、装备、榜单构成主要循环，修行在实践中被简化为投入时间的累积。本作不沿用这一设计。</p>
+      <p>因此本作不设等级与伤害数值，灵识亦仅作陪伴，不参与代劳。单机运行、断网可用、存档保留在本机，目的是让游玩过程不受催促、比较与后台监测的影响；间隔任意时长再次进入，进度仍停留在原处。</p>
     </div>
   </div>
 </section>
@@ -906,41 +972,41 @@ footer{
   <div class="wrap">
     <div class="head-center reveal">
       <p class="eyebrow">常见问题</p>
-      <h2 class="headline">你们常问的几个问题</h2>
+      <h2 class="headline">玩家常问的几个问题</h2>
     </div>
     <div class="faq-list reveal">
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">安装包多大？<span class="faq-arrow" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>目前 0.0.31 这个正式签名的 APK 大约 <strong>501MB</strong>（内置模型升级，体积较上版增大）。下到手机上直接装就行。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>0.0.33 正式签名 APK 约 <strong>525MB</strong>（内置模型升级，体积较上一版本增大），下载后可直接安装。</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">什么手机能跑？<span class="faq-arrow" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>安卓设备就行。模型跑在端侧，对配置有一定要求，但具体最低配置线我们还在摸，页面上不写死一个数字。装不上、或者跑起来卡，麻烦把你的机型和系统版本反馈给我们。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>安卓设备即可运行。模型在端侧执行，对配置有一定要求，最低配置要求尚在测试，页面暂不标注具体数值。若出现无法安装或运行卡顿，请通过反馈表单提供机型与系统版本。</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">玩的时候要联网吗？<span class="faq-arrow" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>不用。游戏全程本地运行，断网也能进。下载安装包那一次除外。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>不需要。游戏全程本地运行，断网亦可进入；仅下载安装包时需要联网。</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">存档存在哪？<span class="faq-arrow" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>只在你这台手机本机。没有账号，没有云存档——卸载游戏存档就没了，这一点想清楚再删。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>仅保存在本机。游戏不设账号与云存档，卸载后存档不可恢复，请谨慎操作。</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">以后会更新吗？<span class="faq-arrow" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>会。0.0.19 起加了版本检测，游戏里会提示有新版本；GitHub Releases 上也能看到。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>会。自 0.0.19 起内置版本检测，游戏内会提示新版本；更新说明见本页「更新日志」。</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">手机太老能玩吗？<span class="faq-arrow" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>需要支持 ARMv8.2 指令集（2018 年后的主流机型基本都行）。太老的机型游戏会提示设备不支持，不会闪退。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>需要支持 ARMv8.2 指令集（2018 年后的主流机型通常满足）。机型过旧时游戏会提示设备不支持，不会闪退。</p></div></div>
       </div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">遇到 bug 怎么反馈？<span class="faq-arrow" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>直接使用页面上方的 <a href="#feedback" style="color:var(--brand-deep);text-decoration:underline;text-underline-offset:3px">Bug 反馈表单</a>，填好游戏版本、机型与问题描述后点提交即可直投作者邮箱，无需登录 GitHub。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>可通过页面上方的 <a href="#feedback" style="color:var(--brand-deep);text-decoration:underline;text-underline-offset:3px">Bug 反馈表单</a>提交，填写游戏版本、机型与问题描述后直接送达作者邮箱，无需登录 GitHub。</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">灵识那个 AI 能换吗？<span class="faq-arrow" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>内置的是 <strong>Qwen1.5-0.5B</strong>，装好就能用，不用额外下载。进游戏之后也可以在里面下载更大的模型，换不换随你。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>内置 <strong>Qwen1.5-0.5B</strong> 作为兜底模型，安装即可使用，无需额外下载；进入游戏后也可下载更大的模型，由玩家自行选择。</p></div></div>
       </div>
     </div>
   </div>
@@ -956,6 +1022,41 @@ footer{
     <div class="cl-timeline">
       <div class="cl-item open latest reveal">
         <button class="cl-head" type="button" aria-expanded="true">
+          <span class="cl-ver">v0.0.33</span>
+          <span class="cl-date">2026-11-06</span>
+          <span class="cl-arrow" aria-hidden="true">+</span>
+        </button>
+        <div class="cl-body"><div class="cl-body-inner">
+        <ul>
+          <li>新增「十秒·道途循环」引导页，开局十秒即可了解悟道提境界、秘境取资源、渡劫谋突破的闭环</li>
+          <li>新增 5 条反向彩蛋成就：从不炼丹、从不炼器、从不照料灵田、只行魔道、一心只悟道；反向路径亦设有对应落点</li>
+          <li>道历新增「前世道果回顾」卡，轮回之后可见上一世留下的道</li>
+          <li>系统首入说明上线，灵识首次进入时展示一次说明：仅作陪伴，不代替玩家决策</li>
+          <li>检查更新不再依赖 GitHub：主源迁至自有云端托管，源失效时按序兜底，避免无效等待</li>
+          <li>版本号 0.0.33，应用内显示与安装包一致</li>
+        </ul>
+        </div></div>
+      </div>
+      <div class="cl-item reveal">
+        <button class="cl-head" type="button" aria-expanded="false">
+          <span class="cl-ver">v0.0.32</span>
+          <span class="cl-date">2026-11-06</span>
+          <span class="cl-arrow" aria-hidden="true">+</span>
+        </button>
+        <div class="cl-body"><div class="cl-body-inner">
+        <ul>
+          <li>起步 · 五阶：证道目标页新增线性引导（三次悟道 → 首次探境 → 首次播种 → 首次心性战斗 → 首次渡劫），达成即领礼包，避免新手进入游戏后缺少目标</li>
+          <li>三路专属路线：悟取大道首次抉择即立「此局之路」（守心济世 / 破执掌心魔 / 游方证道），机缘加权、渡劫心魔模板与结局称号各有专属叙事</li>
+          <li>魔道结局重写为「破执·与影同行」：不再作恶的渲染，结局表述为既未被心魔吞没、亦未被其驯服，与正向教化口径一致</li>
+          <li>阶梯不断档：证道目标页与主菜单常驻「下一境可解锁」预告，满级时回落"已至道之极境"；灵界解锁文案更正为"合魂圆满·入炼虚"，秘境地形按当前世界层取景</li>
+          <li>时间钩子：洞府入口新增静态圆点提醒（灵田有活 / 有未挂摆件 / 灵兽久未互动），不弹窗不倒计时</li>
+          <li>导航修复：19 个二级页接入系统返回键逐级返回，设置页品阶面板按返回先关面板</li>
+          <li>下载直链：见本页「下载与关于」区主按钮（自建下载节点直供，支持断点续传）</li>
+        </ul>
+        </div></div>
+      </div>
+      <div class="cl-item reveal">
+        <button class="cl-head" type="button" aria-expanded="false">
           <span class="cl-ver">v0.0.31</span>
           <span class="cl-date">2026-11-05</span>
           <span class="cl-arrow" aria-hidden="true">+</span>
@@ -967,7 +1068,8 @@ footer{
           <li>启动续玩：主菜单新增「返回上次」按钮，直接回到上次离开的安全页，跨重启不迷路</li>
           <li>五项显示层改造：渡劫四维拆解、六入口副标题、修为来路四因子、新境卡与正向道德引导文案（纯信息呈现，不改数值规则）</li>
           <li>跨重启基线：新境/新层提示按已见基线不再重复弹出，旧档末档 xp 自动补齐至封顶</li>
-          <li>下载直链：<a href="https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">THNS-0.0.31-release.apk</a></li>
+          <li>下载直链：原 GitHub 归档已随账号停用失效，仅作历史记录</li>
+          <li>已被 v0.0.32 取代，建议下载最新版</li>
         </ul>
         </div></div>
       </div>
@@ -985,7 +1087,7 @@ footer{
           <li>灵田状态落盘：撒种 / 照料 / 收获 / 翻土后立即写盘，杀进程重进不再丢失畦位与生长进度</li>
           <li>悟道每日上限统一：心境悟道与静室悟取大道共用同一持久化计数，每日 9 次，超限明确提示</li>
           <li>洞府改名：入口移入洞府界面，6–12 字校验，消耗 1 灵石 + 1 灵草，改名落盘重启保留</li>
-          <li>下载直链：<a href="https://github.com/zrx731/THNS/releases/download/v0.0.30/THNS-0.0.30-release.apk">THNS-0.0.30-release.apk</a></li>
+          <li>下载直链：原 GitHub 归档已随账号停用失效，仅作历史记录</li>
         </ul>
         </div></div>
       </div>
@@ -1003,7 +1105,7 @@ footer{
           <li>下载器切源分片校验：切换下载源/续传前对新源分片前缀逐字节采样比对，不一致自动整片重下，损坏半径收敛至单分片</li>
           <li>删档/重开防误触：危险按钮改为两档点击武装（首按武装变红、2.5 秒内再按才弹确认框），超时自动复位，危险区与主行动区间距强化</li>
           <li>收益下限复核结论：+16/+18 属设计内正常分布（中立/恶分支低值 + baseGain），非回归、非 bug，无需改代码</li>
-          <li>下载直链：<a href="https://github.com/zrx731/THNS/releases/download/v0.0.29/THNS-0.0.29-release.apk">THNS-0.0.29-release.apk</a></li>
+          <li>下载直链：原 GitHub 归档已随账号停用失效，仅作历史记录</li>
         </ul>
         </div></div>
       </div>
@@ -1019,7 +1121,7 @@ footer{
           <li>悟道收益口径校准：单次悟道收益口径统一为 8-15 修为 + 境界加成（合计约 19-27）</li>
           <li>每日悟道计数持久化：每日 5 次上限跨重启正确保留，不再被误重置</li>
           <li>悟道结果体验：结果卡新增“确认”按钮，返回键不再误退游戏</li>
-          <li>下载直链：<a href="https://github.com/zrx731/THNS/releases/download/v0.0.28/THNS-0.0.28-release.apk">THNS-0.0.28-release.apk</a></li>
+          <li>下载直链：原 GitHub 归档已随账号停用失效，仅作历史记录</li>
         </ul>
         </div></div>
       </div>
@@ -1035,7 +1137,7 @@ footer{
           <li>性能与画面修复：真实帧率显示、消除跳帧闪屏、切后台保留 Bloom、悟道/主界面背景负载优化</li>
           <li>悟道平衡调整：单次收益 5-15 修为 + 每日抉择上限 5 次（防重复点击刷取），升层体感回归 4-6 次/档</li>
           <li>宗门地位平权：开局三选一（杂役/外门/内门）起步、管理层不可自选、任何选择实力源恒 1.0（取消杂役 1.10 扶助）、主界面显示当前宗门</li>
-          <li>下载直链：<a href="https://github.com/zrx731/THNS/releases/download/v0.0.27/THNS-0.0.27-release.apk">THNS-0.0.27-release.apk</a></li>
+          <li>下载直链：原 GitHub 归档已随账号停用失效，仅作历史记录</li>
         </ul>
         </div></div>
       </div>
@@ -1051,7 +1153,7 @@ footer{
           <li>App 内直接下载：多线程分块 + 多镜像并行下载（官方直链/加速镜像自动切换）+ 断点续传 + 后台下载通知 + SHA256 校验 + 检查更新显示“更新了什么”</li>
           <li>宗门品阶与道心检验：11 档宗门品阶（杂役→太上长老）+ 考核/大比/功绩/另授四途径晋升 + 凭实力晋升奖励不调节 + 道心检验文案</li>
           <li>灵兽 AI 陪伴 + 道心纯度：灵兽 AI 对话（轻量记忆+羁绊联动+离线回退）+ 悟道三途（正道/魔道/逍遥）+ 纯度越高根基越扎实（容错型战斗保护）</li>
-          <li>下载直链：<a href="https://github.com/zrx731/THNS/releases/download/v0.0.26/THNS-0.0.26-release.apk">THNS-0.0.26-release.apk</a></li>
+          <li>下载直链：原 GitHub 归档已随账号停用失效，仅作历史记录</li>
         </ul>
         </div></div>
       </div>
@@ -1206,26 +1308,17 @@ footer{
       <p class="intro">点击下方按钮，直接下载安卓 APK 安装包。游戏为纯本地运行的单机应用，下载后拷入安卓设备（或在手机上直接打开）即可安装。</p>
     </div>
     <dl class="spec-table reveal">
-      <div class="spec-row"><dt>最新版本</dt><dd>0.0.31（正式签名构建）</dd></div>
+      <div class="spec-row"><dt>最新版本</dt><dd>0.0.33（正式签名构建）</dd></div>
       <div class="spec-row"><dt>应用包名</dt><dd>com.thns.tao_heart_nurture_spirit</dd></div>
       <div class="spec-row"><dt>平台</dt><dd>Android 单机，纯本地运行</dd></div>
       <div class="spec-row"><dt>技术栈</dt><dd>Kotlin · Jetpack Compose · OpenGL ES · 端侧 llama.cpp</dd></div>
     </dl>
     <div class="apk-note reveal">
-      <p>点击下方按钮，直接下载 <strong>道心衍灵 0.0.31（正式签名构建）</strong> APK 安装包（约 501MB）。</p>
+      <p>点击下方按钮直接下载安卓 APK 安装包（GitHub Release 官方资产，525,026,519 字节，SHA-256 与包体信息见变更说明）。游戏为纯本地运行的单机应用，下载后拷入安卓设备（或在手机上直接打开）即可安装。</p>
       <div class="apk-actions">
-        <a class="btn btn-primary" href="https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">下载 APK（0.0.31）</a>
-        <a class="btn btn-ghost" href="#top">回到首页</a>
+        <a class="btn btn-primary" data-download="latest" href="https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">下载 APK（0.0.33）</a>
+        <a class="btn btn-ghost" href="https://github.com/zrx731/THNS/releases/tag/v0.0.33" target="_blank" rel="noopener">Release 页面</a>
       </div>
-      <div class="mirror-block">
-        <p class="mirror-title">国内镜像下载 · 公共加速通道</p>
-        <div class="apk-actions">
-          <a class="btn btn-primary" href="https://gh-proxy.com/https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">国内加速 · 推荐</a>
-          <a class="btn btn-ghost" href="https://ghfast.top/https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">备用通道（可能失效）</a>
-        </div>
-        <p class="mirror-hint">国内公共加速通道，遇失效或限速请改用上方 GitHub 官方直链。</p>
-      </div>
-      <p class="apk-count">累计下载次数：<span id="downloadCount">--</span></p>
     </div>
 
     <!-- ===== 历史版本下载（每条记录 = 版本号 + 日期 + 下载按钮，后续每版追加一行） ===== -->
@@ -1233,9 +1326,41 @@ footer{
       <div class="hist-section-head head-center">
         <p class="eyebrow">历史版本</p>
         <h3 class="headline" style="font-size:24px;margin-bottom:6px">历史版本下载</h3>
-        <p class="intro" style="font-size:14px">点击版本行可展开 / 收起说明，下载按钮始终可用。</p>
+        <p class="intro" style="font-size:14px">点击版本行可展开或收起说明；下列版本的安装包均取自 GitHub Release 官方资产，点“直接下载”跳转对应 Release 资源。更早版本不再在站内挂载，如需回退请另行联系作者。</p>
       </div>
       <div class="hist-list">
+        <div class="hist-row">
+          <div class="hist-row-top">
+            <button class="hist-head" type="button" aria-expanded="false">
+              <span class="hist-ver">v0.0.33</span>
+              <span class="hist-date">发布于 2026-11-06</span>
+              <span class="hist-arrow" aria-hidden="true">+</span>
+            </button>
+            <div class="hist-actions">
+              <a class="btn btn-primary" data-download="THNS-0.0.33.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">直接下载</a>
+              <span class="btn btn-ghost" style="opacity:.55;cursor:default" aria-disabled="true">最新版本</span>
+            </div>
+          </div>
+          <div class="hist-body"><div class="hist-body-inner">
+            <p class="hist-desc">0.0.33（十秒道途循环引导页、5 条反向彩蛋成就、前世道果卡、灵识首入说明、更新源主源迁自有云端）。当前最新版本，建议优先下载。</p>
+          </div></div>
+        </div>
+        <div class="hist-row">
+          <div class="hist-row-top">
+            <button class="hist-head" type="button" aria-expanded="false">
+              <span class="hist-ver">v0.0.32</span>
+              <span class="hist-date">发布于 2026-11-06</span>
+              <span class="hist-arrow" aria-hidden="true">+</span>
+            </button>
+            <div class="hist-actions">
+              <a class="btn btn-primary" data-download="THNS-0.0.32.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.32/THNS-0.0.32-release.apk">直接下载</a>
+              <span class="btn btn-ghost" style="opacity:.55;cursor:default" aria-disabled="true">已被取代</span>
+            </div>
+          </div>
+          <div class="hist-body"><div class="hist-body-inner">
+            <p class="hist-desc">0.0.32（起步五阶引导、三路专属路线、魔道结局重写为破执·与影同行、阶梯预告与世界层对照修正、时间钩子与导航修复）。已被 0.0.33 取代，历史版本仅供回退使用。</p>
+          </div></div>
+        </div>
         <div class="hist-row">
           <div class="hist-row-top">
             <button class="hist-head" type="button" aria-expanded="false">
@@ -1244,95 +1369,14 @@ footer{
               <span class="hist-arrow" aria-hidden="true">+</span>
             </button>
             <div class="hist-actions">
-              <a class="btn btn-primary" href="https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">GitHub 直链</a>
-              <a class="btn btn-ghost" href="https://gh-proxy.com/https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">镜像加速</a>
+              <a class="btn btn-primary" data-download="THNS-0.0.31.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">直接下载</a>
             </div>
           </div>
           <div class="hist-body"><div class="hist-body-inner">
-            <p class="hist-desc">0.0.31（内置模型升级为 Qwen2.5-0.5B、满级封顶、启动续玩、五项显示层改造）。当前最新版本，建议优先下载。</p>
+            <p class="hist-desc">0.0.31（内置模型升级为 Qwen2.5-0.5B、满级封顶、启动续玩、五项显示层改造）。已被 0.0.33 取代。历史版本仅供回退或对比使用，建议下载最新版。</p>
           </div></div>
         </div>
-        <div class="hist-row">
-          <div class="hist-row-top">
-            <button class="hist-head" type="button" aria-expanded="false">
-              <span class="hist-ver">v0.0.27</span>
-              <span class="hist-date">发布于 2026-11-01</span>
-              <span class="hist-arrow" aria-hidden="true">+</span>
-            </button>
-            <div class="hist-actions">
-              <a class="btn btn-primary" href="https://github.com/zrx731/THNS/releases/download/v0.0.27/THNS-0.0.27-release.apk">GitHub 直链</a>
-              <a class="btn btn-ghost" href="https://gh-proxy.com/https://github.com/zrx731/THNS/releases/download/v0.0.27/THNS-0.0.27-release.apk">镜像加速</a>
-            </div>
-          </div>
-          <div class="hist-body"><div class="hist-body-inner">
-            <p class="hist-desc">0.0.27（含悟道剧情扩充至 36 场景、性能与画面修复、悟道平衡调整与宗门地位平权）。已被 0.0.31 取代。历史版本仅供尝鲜或回退使用，建议下载最新版。</p>
-          </div></div>
-        </div>
-        <div class="hist-row">
-          <div class="hist-row-top">
-            <button class="hist-head" type="button" aria-expanded="false">
-              <span class="hist-ver">v0.0.26</span>
-              <span class="hist-date">发布于 2026-11-01</span>
-              <span class="hist-arrow" aria-hidden="true">+</span>
-            </button>
-            <div class="hist-actions">
-              <a class="btn btn-primary" href="https://github.com/zrx731/THNS/releases/download/v0.0.26/THNS-0.0.26-release.apk">GitHub 直链</a>
-              <a class="btn btn-ghost" href="https://gh-proxy.com/https://github.com/zrx731/THNS/releases/download/v0.0.26/THNS-0.0.26-release.apk">镜像加速</a>
-            </div>
-          </div>
-          <div class="hist-body"><div class="hist-body-inner">
-            <p class="hist-desc">0.0.26（含四档画质调节、App 内直接下载、宗门品阶晋升与灵兽 AI 陪伴）。已被 0.0.31 取代。历史版本仅供尝鲜或回退使用，建议下载最新版。</p>
-          </div></div>
-        </div>
-        <div class="hist-row">
-          <div class="hist-row-top">
-            <button class="hist-head" type="button" aria-expanded="false">
-              <span class="hist-ver">v0.0.25</span>
-              <span class="hist-date">发布于 2026-10-31</span>
-              <span class="hist-arrow" aria-hidden="true">+</span>
-            </button>
-            <div class="hist-actions">
-              <a class="btn btn-primary" href="https://github.com/zrx731/THNS/releases/download/v0.0.25/THNS-0.0.25-release.apk">GitHub 直链</a>
-              <a class="btn btn-ghost" href="https://gh-proxy.com/https://github.com/zrx731/THNS/releases/download/v0.0.25/THNS-0.0.25-release.apk">镜像加速</a>
-            </div>
-          </div>
-          <div class="hist-body"><div class="hist-body-inner">
-            <p class="hist-desc">0.0.25（含灵兽相伴、洞府、灵田、炼器、渡劫分支五套新玩法）。已被 0.0.31 取代。历史版本仅供尝鲜或回退使用，建议下载最新版。</p>
-          </div></div>
-        </div>
-        <div class="hist-row open">
-          <div class="hist-row-top">
-            <button class="hist-head" type="button" aria-expanded="true">
-              <span class="hist-ver">v0.0.24</span>
-              <span class="hist-date">发布于 2026-10-30</span>
-              <span class="hist-arrow" aria-hidden="true">+</span>
-            </button>
-            <div class="hist-actions">
-              <a class="btn btn-primary" href="https://github.com/zrx731/THNS/releases/download/v0.0.24/THNS-0.0.24-release.apk">GitHub 直链</a>
-              <a class="btn btn-ghost" href="https://gh-proxy.com/https://github.com/zrx731/THNS/releases/download/v0.0.24/THNS-0.0.24-release.apk">镜像加速</a>
-            </div>
-          </div>
-          <div class="hist-body"><div class="hist-body-inner">
-            <p class="hist-desc">0.0.24（含成就模块与心魔试炼 9 层塔）。已被 0.0.31 取代。历史版本仅供尝鲜或回退使用，建议下载最新版。</p>
-          </div></div>
-        </div>
-        <div class="hist-row">
-          <div class="hist-row-top">
-            <button class="hist-head" type="button" aria-expanded="false">
-              <span class="hist-ver">v0.0.23</span>
-              <span class="hist-date">发布于 2026-10-30</span>
-              <span class="hist-arrow" aria-hidden="true">+</span>
-            </button>
-            <div class="hist-actions">
-              <a class="btn btn-primary" href="https://github.com/zrx731/THNS/releases/download/v0.0.23/THNS-0.0.23-release.apk">GitHub 直链</a>
-              <a class="btn btn-ghost" href="https://gh-proxy.com/https://github.com/zrx731/THNS/releases/download/v0.0.23/THNS-0.0.23-release.apk">镜像加速</a>
-            </div>
-          </div>
-          <div class="hist-body"><div class="hist-body-inner">
-            <p class="hist-desc">已被 0.0.31 取代。历史版本仅供尝鲜或回退使用，建议下载最新版。</p>
-          </div></div>
-        </div>
-      </div>
+              </div>
     </div>
   </div>
 </section>
@@ -1349,7 +1393,7 @@ footer{
       <form id="bugForm" novalidate>
         <div class="fb-field">
           <label for="bugVersion">游戏版本</label>
-          <input type="text" id="bugVersion" name="version" value="0.0.31" style="width:100%;min-height:44px;border:1px solid var(--hairline-light);border-radius:10px;background:var(--paper);color:var(--text);font-family:inherit;font-size:14.5px;line-height:1.8;padding:10px 12px;box-sizing:border-box" />
+          <input type="text" id="bugVersion" name="version" value="0.0.33" style="width:100%;min-height:44px;border:1px solid var(--hairline-light);border-radius:10px;background:var(--paper);color:var(--text);font-family:inherit;font-size:14.5px;line-height:1.8;padding:10px 12px;box-sizing:border-box" />
         </div>
         <div class="fb-field">
           <label for="bugDevice">手机机型与系统版本（可选）</label>
@@ -1389,10 +1433,9 @@ footer{
     </ul>
     <p class="foot-fine">
       道心衍灵 · Tao Heart Nurture Spirit —— 安卓单机修仙游戏（国风仙侠版）。
-      本页面为游戏官方介绍页。最新版本 0.0.31，包名 com.thns.tao_heart_nurture_spirit。
+      本页面为游戏官方介绍页。最新版本 0.0.33，包名 com.thns.tao_heart_nurture_spirit。
       游戏纯本地运行，不设在线服务器。
     </p>
-    <p class="foot-stats">访问量 <span id="busuanzi_value_site_pv"></span> · 访客数 <span id="busuanzi_value_site_uv"></span></p>
   </div>
 </footer>
 
@@ -1430,19 +1473,19 @@ footer{
     toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
   }
 
-  /* ---- 累计下载次数：读取 GitHub Release 资产下载数（API 不可用时静默降级） ---- */
-  var countEl = document.getElementById('downloadCount');
-  if (countEl) {
-    fetch('https://api.github.com/repos/zrx731/THNS/releases/latest')
-      .then(function(res){ return res.json(); })
-      .then(function(data){
-        if (data && data.assets && data.assets.length && typeof data.assets[0].download_count === 'number') {
-          countEl.textContent = data.assets[0].download_count.toLocaleString('zh-CN');
-        }
-      })
-      .catch(function(){ /* 静默降级 */ });
-  }
-
+  /* ---- 下载：统一指向 GitHub Release 官方资产 ---- */
+  var GH_DOWNLOAD = "https://github.com/zrx731/THNS/releases/download";
+  var GH_ASSETS = {
+    "latest": GH_DOWNLOAD + "/v0.0.33/THNS-0.0.33-release.apk",
+    "THNS-0.0.33.apk": GH_DOWNLOAD + "/v0.0.33/THNS-0.0.33-release.apk",
+    "THNS-0.0.32.apk": GH_DOWNLOAD + "/v0.0.32/THNS-0.0.32-release.apk",
+    "THNS-0.0.31.apk": GH_DOWNLOAD + "/v0.0.31/THNS-0.0.31-release.apk"
+  };
+  function ghAssetUrl(spec) { return GH_ASSETS[spec] || GH_ASSETS["latest"]; }
+  document.querySelectorAll("a[data-download]").forEach(function (a) {
+    var spec = a.getAttribute("data-download") || "latest";
+    a.href = ghAssetUrl(spec);
+  });
   /* ---- 滚动入场 reveal：仅在支持 IO 且非 reduced-motion 时启用（默认元素全部可见） ---- */
   if (supportsIO && !reduceMotion) {
     document.documentElement.classList.add('reveal-on');
@@ -1559,7 +1602,7 @@ footer{
           if (data && data.success) {
             bugStatus.textContent = '反馈已收到，感谢支持';
             bugForm.reset();
-            if (version) version.value = '0.0.31';
+            if (version) version.value = '0.0.33';
           } else {
             bugStatus.textContent = '提交失败，请稍后重试';
           }
@@ -1574,6 +1617,74 @@ footer{
   }
 })();
 </script>
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+/* 屏间层次：视口上下渐隐遮罩取色 + 上一屏内容轻轻退场 */
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var secs = [].slice.call(document.querySelectorAll('section'));
+  if (!secs.length) return;
+  var inners = secs.map(function(s){ return s.querySelector('.wrap') || s.querySelector('.hero-inner'); });
+
+  var topM = document.createElement('div'), botM = document.createElement('div');
+  topM.className = 'edge-mask top';
+  botM.className = 'edge-mask bottom';
+  document.body.appendChild(topM);
+  document.body.appendChild(botM);
+
+  function bgOf(s){
+    if (s.__bg) return s.__bg;
+    var c = window.getComputedStyle(s).backgroundColor;
+    if (!c || c === 'rgba(0, 0, 0, 0)' || c === 'transparent') c = 'rgb(23, 32, 27)';
+    s.__bg = c;
+    return c;
+  }
+
+  var lastT = '', lastB = '', raf = 0, navH = 52;
+
+  function frame(){
+    raf = 0;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var nav = document.querySelector('.nav');
+    if (nav) navH = nav.offsetHeight || 52;
+    var rects = [], i, n = secs.length, topSec = null, botSec = null;
+    for (i = 0; i < n; i++){
+      var r = secs[i].getBoundingClientRect();
+      rects[i] = r;
+      if (r.top <= navH + 2 && r.bottom > navH + 2) topSec = secs[i];
+      if (r.top <= vh - 2 && r.bottom > vh - 2) botSec = secs[i];
+    }
+    var cT = topSec ? bgOf(topSec) : 'rgb(246, 243, 234)';
+    var cB = botSec ? bgOf(botSec) : 'rgb(246, 243, 234)';
+    if (cT !== lastT){ topM.style.background = cT; lastT = cT; }
+    if (cB !== lastB){ botM.style.background = cB; lastB = cB; }
+    topM.style.opacity = window.pageYOffset > 24 ? '1' : '0';
+    botM.style.opacity = '1';
+
+    var span = vh * 0.62;
+    for (i = 0; i < n; i++){
+      var s = secs[i], inner = inners[i];
+      if (!inner) continue;
+      var left = vh - rects[i].bottom;
+      var ex = left <= 0 ? 0 : (left >= span ? 1 : left / span);
+      if (ex === s.__ex) continue;
+      s.__ex = ex;
+      if (ex <= 0.004){
+        inner.style.opacity = '';
+        inner.style.transform = '';
+      } else {
+        inner.style.opacity = (1 - 0.34 * ex).toFixed(3);
+        inner.style.transform = 'translate3d(0,' + (-10 * ex).toFixed(1) + 'px,0)';
+      }
+    }
+  }
+
+  function schedule(){ if (!raf) raf = window.requestAnimationFrame(frame); }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  setTimeout(schedule, 120);
+  schedule();
+})();
+</script>
 </body>
 </html>

@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>玩法介绍 · 道心衍灵 0.0.25 — 安卓单机修仙游戏</title>
-<meta name="description" content="道心衍灵（0.0.25）玩法介绍：修行境界、秘境探索、回合制战斗、灵识对谈、渡劫心魔、道途抉择、丹道配比、成就体系、心魔试炼塔、灵兽相伴、洞府、灵田、炼器、渡劫分支。" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316241e'/%3E%3Cpath d='M7 22 L13 11 L18 18 L21 14 L25 22 Z' fill='none' stroke='%23c09a4e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='9' r='2.2' fill='%233e7d6b'/%3E%3C/svg%3E" />
+<title>玩法介绍 · 道心衍灵 0.0.33 — 安卓单机修仙游戏</title>
+<meta name="description" content="道心衍灵（0.0.33）玩法介绍：修行境界、秘境探索、回合制战斗、灵识对谈、渡劫心魔、道途抉择、丹道配比、成就体系、心魔试炼塔、灵兽相伴、洞府、灵田、炼器、渡劫分支。" />
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg?v=3" />
+<link rel="apple-touch-icon" href="/assets/icon.svg?v=3" />
 <style>
 :root{
   --ink:#17201b;
@@ -155,6 +156,25 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ============ 弹性按钮 + 页面过渡 ============ */
+@view-transition{navigation:auto}
+@keyframes thns-pg-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes thns-pg-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+::view-transition-old(root){animation:thns-pg-out .3s ease-in both}
+::view-transition-new(root){animation:thns-pg-in .45s cubic-bezier(.22,.68,.35,1) both}
+@keyframes thns-pg-fade{from{opacity:0}to{opacity:1}}
+body{animation:thns-pg-fade .42s ease-out both}
+.btn,button,.tab-btn{
+  transition:translate .42s cubic-bezier(.34,1.6,.5,1),scale .42s cubic-bezier(.34,1.6,.5,1),box-shadow .35s ease,background-color .25s ease,color .25s ease,border-color .25s ease;
+  will-change:translate,scale
+}
+.btn:hover,button:hover,.tab-btn:hover{translate:0 -2px;scale:1.04}
+.btn:active,button:active,.tab-btn:active{translate:0 0;scale:.94;transition-duration:.1s}
+@media (prefers-reduced-motion:reduce){
+  body{animation:none}
+  .btn,button,.tab-btn{transition:none}
+}
 </style>
 </head>
 <body>
@@ -173,16 +193,16 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
       <li><a href="index.html">首页</a></li>
       <li><a href="play.html" class="active">玩法介绍</a></li>
       <li><a href="index.html#download">下载</a></li>
-      <li><a href="index.html#contact">反馈</a></li>
+      <li><a href="index.html#feedback">反馈</a></li>
     </ul>
     <a class="nav-back" href="index.html">返回首页</a>
   </div>
 </header>
 
 <div class="page-head">
-  <p class="eyebrow">玩法介绍 · 对应版本 0.0.25</p>
-  <h1>这一局，到底有哪些事可以做</h1>
-  <p>下面只讲当前版本里<strong style="color:var(--gold-soft)">已经实装</strong>的系统。每一项都写清楚"怎么玩"和"它的特色"，没有概念宣传，也没有规划中的东西。</p>
+  <p class="eyebrow">玩法介绍 · 对应版本 0.0.33</p>
+  <h1>本版本已实装的玩法系统</h1>
+  <p>以下仅介绍当前版本中<strong style="color:var(--gold-soft)">已实装</strong>的系统，逐项说明操作方式与设计特点，不含概念性宣传或尚未实现的内容。</p>
 </div>
 
 <nav class="chips" aria-label="系统锚点导航">
@@ -204,31 +224,31 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
     <div class="head-center">
       <p class="eyebrow">修行之路</p>
       <h2 class="headline">一、修行与境界</h2>
-      <p class="intro">修行有明确的六境之分，每一步突破都由你亲手完成，不是挂机等数值。</p>
+      <p class="intro">修行设六重境界，每一次突破均由玩家亲自完成，无需挂机等待数值增长。</p>
     </div>
     <div class="sys-grid">
       <article class="sys" id="sys-realm">
         <p class="sys-tag">系统其一</p>
         <h3>修行与境界</h3>
-        <h4>怎么玩</h4>
-        <p>境界分六重：<strong>凡、灵、仙、圣、神、道源</strong>。每一世从凡境起步，在探索与抉择中积累修为，条件具足后亲手触发<strong>突破</strong>，进入下一境。没有经验条在后台自己涨。</p>
+        <h4>玩法</h4>
+        <p>境界分六重：<strong>凡、灵、仙、圣、神、道源</strong>。每一世从凡境起步，在探索与抉择中积累修为，条件满足后由玩家手动触发<strong>突破</strong>，进入下一境。不设后台自动增长的经验条。</p>
         <h4>特色</h4>
         <ul>
           <li>突破要过<strong>渡劫</strong>这一关，成败直接影响道心纯度</li>
           <li>道心纯度越高，修行越稳；纯度低则<strong>心魔</strong>易起</li>
-          <li>全程没有战力数字、没有等级榜，境界只记录你走到了哪一步</li>
+          <li>全程不设战力数值与等级榜，境界仅记录玩家所处阶段</li>
         </ul>
       </article>
       <article class="sys" id="sys-trib">
         <p class="sys-tag">系统其二</p>
         <h3>渡劫与心魔</h3>
-        <h4>怎么玩</h4>
-        <p>每次突破都要面对<strong>渡劫</strong>。渡劫成功，道心纯度提升；渡劫失败，道心受损、心魔随之高涨。心魔高涨时，灵识会进入专门的<strong>对谈场景</strong>陪你疏解。</p>
+        <h4>玩法</h4>
+        <p>每次突破都要面对<strong>渡劫</strong>。渡劫成功，道心纯度提升；渡劫失败，道心受损、心魔随之高涨。心魔高涨时，灵识会进入专门的<strong>对谈场景</strong>协助疏解。</p>
         <h4>特色</h4>
         <ul>
-          <li>渡劫不是数值小游戏，是一次需要你亲自做选择的心境考验</li>
+          <li>渡劫并非数值小游戏，而是需要玩家亲自作出选择的心境考验</li>
           <li>心魔会在对谈、抉择中以具体情境冒出来，而不是一个抽象数值</li>
-          <li>疏解心魔靠对谈与正向引导，不靠"点按钮清零"</li>
+          <li>疏解心魔依靠对谈与正向引导，而非“一键清零”</li>
         </ul>
       </article>
     </div>
@@ -241,31 +261,31 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
     <div class="head-center">
       <p class="eyebrow">探索与战斗</p>
       <h2 class="headline">二、秘境探索与回合制战斗</h2>
-      <p class="intro">秘境是这一世获取资源的主要去处，遭遇敌人时进入回合制战斗，每一步都由你亲自出招。</p>
+      <p class="intro">秘境是当前一世获取资源的主要途径，遭遇敌人时进入回合制战斗，每一步均需玩家自行出招。</p>
     </div>
     <div class="sys-grid">
       <article class="sys" id="sys-dungeon">
         <p class="sys-tag">系统其三</p>
         <h3>秘境探索</h3>
-        <h4>怎么玩</h4>
+        <h4>玩法</h4>
         <p>秘境由 <strong>6 个探索节点</strong>串成。逐节点推进，途中可收集<strong>灵石、灵草、矿石</strong>等资源；部分节点会遭遇敌人，进入战斗。</p>
         <h4>特色</h4>
         <ul>
           <li>资源是炼丹的原料，探索与丹道互相衔接</li>
-          <li>固定俯视角，触摸旋转在本版本被严格关闭，观感稳定</li>
-          <li>没有刷材料的重复地牢，每个节点一次推进</li>
+          <li>固定俯视角，本版本已关闭触摸旋转，画面保持稳定</li>
+          <li>不设重复刷取材料的地牢，每个节点仅推进一次</li>
         </ul>
       </article>
       <article class="sys" id="sys-battle">
         <p class="sys-tag">系统其四</p>
         <h3>回合制战斗</h3>
-        <h4>怎么玩</h4>
-        <p>战斗为回合制，你的行动有四种：<strong>攻击、秘术、防守、丹药</strong>。敌人自带机制：<strong>护体罡气</strong>会挡普通攻击、<strong>道心攻心</strong>会动摇你的心境、<strong>狂暴</strong>在特定回合触发。</p>
+        <h4>玩法</h4>
+        <p>战斗为回合制，玩家可选行动有四种：<strong>攻击、秘术、防守、丹药</strong>。敌人具备固有机制：<strong>护体罡气</strong>格挡普通攻击、<strong>道心攻心</strong>动摇心境、<strong>狂暴</strong>在特定回合触发。</p>
         <h4>特色</h4>
         <ul>
           <li>0.0.23 起敌人按<strong>三种类型模板</strong>差异化设计，平均强度与基线持平，无数值碾压</li>
-          <li>丹药是战斗中的一个正经选项，不是血瓶快捷键</li>
-          <li>没有"战力碾压"：靠机制理解与策略赢，不靠数值堆</li>
+          <li>丹药是战斗中的正式行动选项，而非血瓶式快捷操作</li>
+          <li>不设战力碾压：胜负取决于机制理解与策略，而非数值堆叠</li>
         </ul>
       </article>
     </div>
@@ -278,31 +298,31 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
     <div class="head-center">
       <p class="eyebrow">灵识与心境</p>
       <h2 class="headline">三、灵识对谈与道途抉择</h2>
-      <p class="intro">灵识是住在你手机里的端侧 AI，它陪你聊天、推演，但永远不替你拿主意。</p>
+      <p class="intro">灵识是在本机运行的端侧 AI，可提供对话与推演，但不代替玩家作出决定。</p>
     </div>
     <div class="sys-grid">
       <article class="sys" id="sys-lingshi">
         <p class="sys-tag">系统其五</p>
         <h3>灵识对谈</h3>
-        <h4>怎么玩</h4>
+        <h4>玩法</h4>
         <p>对谈界面有六个场景标签：<strong>悟道前、秘境前、渡劫前、心魔高涨、抉择后、空闲独白</strong>。你也可以不挑场景，直接<strong>自由对谈</strong>；遇到意境时，会给出<strong>悟道三选项</strong>让你选一边。</p>
         <h4>特色</h4>
         <ul>
-          <li>0.0.23 起横屏下为<strong>双栏布局</strong>，并对对话数据做了清洗，长对谈更清爽</li>
+          <li>0.0.23 起横屏下为<strong>双栏布局</strong>，并对对话数据做清洗，长对话更易读</li>
           <li>全部在端侧运行（llama.cpp），不上传任何对谈内容</li>
-          <li>它只解释、只陪伴，岔路口的选择永远是你自己下</li>
+          <li>仅作解释与陪伴，分岔处的选择由玩家自行作出</li>
         </ul>
       </article>
       <article class="sys" id="sys-path">
         <p class="sys-tag">系统其六</p>
         <h3>道途抉择</h3>
-        <h4>怎么玩</h4>
+        <h4>玩法</h4>
         <p>岔路口的每次选择，都会沿<strong>四轴倾向</strong>累积：<strong>刚毅、逍遥、慈悲、执念</strong>。倾向走到不同方向，会拿到对应的<strong>道途称号</strong>：磐石道心 / 云水道人 / 仁者之心 / 精诚所至。</p>
         <h4>特色</h4>
         <ul>
           <li>0.0.23 起为道途抉择先行版：抉择反馈不仅说结果，还附<strong>正向道德启迪</strong></li>
-          <li>称号是你心境的镜像，没有排行、没有收集目标</li>
-          <li>没有"正确答案"，但每一次取舍都会被认真对待</li>
+          <li>称号是心境的镜像，不设排行与收集目标</li>
+          <li>不设“正确答案”，每一次取舍均被记录</li>
         </ul>
       </article>
     </div>
@@ -315,25 +335,25 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
     <div class="head-center">
       <p class="eyebrow">炼丹</p>
       <h2 class="headline">四、丹药与丹道配比</h2>
-      <p class="intro">0.0.23 新加入的系统：用秘境采来的灵草，亲手配出一炉丹药。</p>
+      <p class="intro">0.0.23 新增系统：以秘境采集的灵草配比炼制丹药。</p>
     </div>
     <div class="sys-grid">
       <article class="sys" id="sys-alchemy">
         <p class="sys-tag">系统其七</p>
         <h3>丹道配比</h3>
-        <h4>怎么玩</h4>
+        <h4>玩法</h4>
         <p>把秘境收集到的<strong>灵草</strong>按配方投入，亲手配比对，炼成丹药。丹药可以在战斗中作为行动选项使用。</p>
         <h4>特色</h4>
         <ul>
-          <li><strong>失败不受任何惩罚</strong>：配错了不会扣资源、不会掉心境</li>
+          <li><strong>失败不设惩罚</strong>：配比错误不扣资源、不影响心境</li>
           <li>全程<strong>确定性、无随机</strong>：同一配比结果一致，没有"看脸"</li>
-          <li>探索（采灵草）与战斗（用丹药）由此串成一条线</li>
+          <li>探索（采集灵草）与战斗（使用丹药）由此形成闭环</li>
         </ul>
       </article>
       <article class="sys">
         <p class="sys-tag">设计初衷</p>
         <h3>为什么做这些</h3>
-        <p>这一版所有新内容——道途抉择的道德启迪、灵识对谈的正向疏解、丹道配比的零惩罚设计——指向同一个初衷：<strong>帮助玩家在游戏中不违反道德，并主动传递正向价值，提升道德素养</strong>。修仙不是比谁的数字大，是修自己这颗心。</p>
+        <p>这一版所有新内容——道途抉择的道德启迪、灵识对谈的正向疏解、丹道配比的零惩罚设计——指向同一个初衷：<strong>帮助玩家在游戏中不违反道德，并主动传递正向价值，提升道德素养</strong>。修仙的核心不在数值高低，而在心性修养。</p>
       </article>
     </div>
   </div>
@@ -345,31 +365,31 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
     <div class="head-center">
       <p class="eyebrow">长进与考验</p>
       <h2 class="headline">五、成就体系与心魔试炼（0.0.24 新增）</h2>
-      <p class="intro">0.0.24 起新增两套系统：一套记录你走过的路（成就），一套检验你走过的心（心魔试炼塔）。都只为见证，不为攀比。</p>
+      <p class="intro">0.0.24 起新增两套系统：记录历程的成就体系，与检验心性的心魔试炼塔，均以见证为目的，不设攀比。</p>
     </div>
     <div class="sys-grid">
       <article class="sys" id="sys-achieve">
         <p class="sys-tag">系统其八</p>
         <h3>成就体系</h3>
-        <h4>怎么玩</h4>
+        <h4>玩法</h4>
         <p>成就按七册分类：<strong>境界、战斗、秘境、灵识、丹道、道途、道德修身</strong>，共 36 条。达成条件解锁后，会弹出<strong>水墨风解锁横幅</strong>并记入进度树；部分成就是<strong>隐藏成就</strong>，靠探索与心性去发现。</p>
         <h4>特色</h4>
         <ul>
           <li>专设<strong>道德修身册</strong>：慈悲、济世、克己、守正、三省、洗心——以正向成就引导心性修养</li>
           <li>奖励是<strong>荣誉</strong>（印章、称号、警句），不附带任何属性，不产生数值碾压</li>
-          <li>成就是里程见证，不是收集任务：没有"全收集"压力，也不鼓励刷点</li>
+          <li>成就是里程见证，不是收集任务：成就为历程见证，非收集任务：不设“全收集”压力，亦不鼓励刷取</li>
         </ul>
       </article>
       <article class="sys" id="sys-trial">
         <p class="sys-tag">系统其九</p>
         <h3>心魔试炼塔</h3>
-        <h4>怎么玩</h4>
+        <h4>玩法</h4>
         <p>共 <strong>9 层</strong>，需<strong>手动逐层</strong>挑战。第 3 / 6 / 9 层是双机制层（罡气 / 映照 / 狂暴两两组合），越往上机制越复杂。击败守层心魔，获得对应奖励。</p>
         <h4>特色</h4>
         <ul>
           <li><strong>首通全额奖励</strong>，重复通关只拿部分回酬——不鼓励反复刷</li>
           <li>复用主战斗规则与数值公式，不另立一套碾压数值</li>
-          <li>没有托管、没有自动挂机：每一层都要你亲自出招</li>
+          <li>不设托管与自动挂机，每一层均需玩家自行出招</li>
         </ul>
       </article>
     </div>
@@ -382,57 +402,57 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
     <div class="head-center">
       <p class="eyebrow">山居新章</p>
       <h2 class="headline">六、洞府 · 灵田 · 灵兽 · 炼器 · 渡劫（0.0.25 新增）</h2>
-      <p class="intro">0.0.25 起，修行多了一方山居天地：有灵兽相伴、有灵田可耕、有炉火可炼，渡劫之前还要先过心魔一问。都围绕同一个初衷——修的不是数字，是这颗心。</p>
+      <p class="intro">0.0.25 起新增山居内容：灵兽相伴、灵田耕作、炉火炼器，渡劫前另设心魔一问。均围绕同一设计目标——修行不在数值，而在心性。</p>
     </div>
     <div class="sys-grid">
       <article class="sys" id="sys-beast">
         <p class="sys-tag">系统其十</p>
         <h3>灵兽相伴</h3>
-        <h4>怎么玩</h4>
-        <p>秘境相遇、疗伤收留，入住灵兽舍。之后可以<strong>喂食、对话、静坐</strong>三样互动，羁绊随相处渐长（纯荣誉，0–100）。灵兽只陪伴、不参战，AI 只谈生活、不代做、不评判。</p>
+        <h4>玩法</h4>
+        <p>秘境相遇、疗伤收留，入住灵兽舍。提供<strong>喂食、对话、静坐</strong>三种互动，羁绊随相处增长（纯荣誉值，0–100）。灵兽仅作陪伴、不参与战斗，其 AI 只谈生活，不代玩家操作，亦不作评判。</p>
         <h4>特色</h4>
         <ul>
           <li>羁绊是相处积累的见证，不附带任何战斗属性</li>
-          <li>陪伴而非代劳：所有修行仍须你亲手完成</li>
+          <li>陪伴而非代劳：所有修行仍须玩家亲自完成</li>
         </ul>
       </article>
       <article class="sys" id="sys-cave">
         <p class="sys-tag">系统其十一</p>
         <h3>洞府</h3>
-        <h4>怎么玩</h4>
-        <p>一方山居 3D 洞府，四个功能位与六枚摆件可自由挂取，纯装饰、纯心境。</p>
+        <h4>玩法</h4>
+        <p>山居 3D 洞府，四个功能位与六枚摆件可自由摆放，属纯装饰内容。</p>
         <h4>特色</h4>
         <ul>
-          <li>摆件只装点不挂数值，不被「战力」绑架</li>
+          <li>摆件仅作装点，不附带数值</li>
         </ul>
       </article>
       <article class="sys" id="sys-field">
         <p class="sys-tag">系统其十二</p>
         <h3>灵田</h3>
-        <h4>怎么玩</h4>
+        <h4>玩法</h4>
         <p>三畦灵田，三种种子（灵谷草 / 紫灵芝 / 冰莲子）按<strong>真实时间</strong>生长（2 / 6 / 12 时辰）。按时照料，成熟后手动收获，入丹道配比。</p>
         <h4>特色</h4>
         <ul>
-          <li>照料有窗口期，不鼓励连点狂刷</li>
+          <li>照料设有窗口期，不鼓励连续点击刷取</li>
           <li>种子来自收获回赠与秘境探索，来源闭环</li>
         </ul>
       </article>
       <article class="sys" id="sys-forge">
         <p class="sys-tag">系统其十三</p>
         <h3>炼器</h3>
-        <h4>怎么玩</h4>
+        <h4>玩法</h4>
         <p>选材 → 控火候 → 二选一定性 → 成品或炸炉（只损矿石、不损道心）。成品法宝可佩戴，词缀在战斗中临时生效（2–3%，封顶 5%）。</p>
         <h4>特色</h4>
         <ul>
-          <li>失败无道心惩罚，鼓励尝试而不是畏惧</li>
+          <li>失败不影响道心，鼓励尝试而非回避</li>
           <li>法宝可列表选换佩戴，新炼自动生效</li>
         </ul>
       </article>
       <article class="sys" id="sys-trib">
         <p class="sys-tag">系统其十四</p>
         <h3>渡劫分支</h3>
-        <h4>怎么玩</h4>
-        <p>渡劫之前，先过心魔一问：情境之中，你选<strong>刚毅、慈悲还是逍遥</strong>？AI 只出题、不代选，选择只记入你的道途与道历。</p>
+        <h4>玩法</h4>
+        <p>渡劫之前，先过心魔一问：情境之中由玩家选择<strong>刚毅、慈悲或逍遥</strong>；AI 仅出题，不代为选择，选择结果记入道途与道历。</p>
         <h4>特色</h4>
         <ul>
           <li>心魔情境以正向道德启迪收束，选择无惩罚</li>
@@ -442,8 +462,8 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
       <article class="sys" id="sys-ui">
         <p class="sys-tag">界面与更新</p>
         <h3>界面优化与检查更新</h3>
-        <h4>怎么玩</h4>
-        <p>灵识对谈：左侧栏可滚动、输入框加高，底部文字不再被裁；对话框半透明，透出水墨背景。设置页新增手动「检查更新」，三态反馈一目了然。</p>
+        <h4>玩法</h4>
+        <p>灵识对谈：左侧栏可滚动、输入框加高，底部文字不再被裁切；对话框半透明，可透出水墨背景。设置页新增手动「检查更新」，以三态反馈呈现结果。</p>
       </article>
     </div>
   </div>
@@ -453,8 +473,8 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
 <section class="bg-inkwash" id="sys-redline">
   <div class="wrap">
     <div class="head-center">
-      <p class="eyebrow">先说好什么不做</p>
-      <h2 class="headline">贯穿全版本的三条红线</h2>
+      <p class="eyebrow">设计边界</p>
+      <h2 class="headline">贯穿全部版本的三条红线</h2>
     </div>
     <div class="redlines">
       <div class="redline">
@@ -463,11 +483,11 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
       </div>
       <div class="redline">
         <span class="redline-glyph forbid">禁</span>
-        <div><h3>无代劳</h3><p>没有托管、没有"一键修行"。突破、选择、炼丹、出招，每一步都必须是你亲手完成。</p></div>
+        <div><h3>无代劳</h3><p>不设托管与“一键修行”：突破、选择、炼丹、出招，每一步均须玩家亲自完成。</p></div>
       </div>
       <div class="redline">
         <span class="redline-glyph forbid">禁</span>
-        <div><h3>无机械重复</h3><p>没有刷材料的无穷点点点。丹道配比失败零惩罚，探索节点一次推进，不制造重复劳动。</p></div>
+        <div><h3>无机械重复</h3><p>不设重复刷取材料的循环：丹道配比失败零惩罚，探索节点仅推进一次，避免重复劳动。</p></div>
       </div>
     </div>
   </div>
@@ -480,11 +500,11 @@ footer{background:var(--ink);color:var(--muted-on-dark);border-top:1px solid var
       <li><a href="play.html">玩法介绍</a></li>
       <li><a href="index.html#changelog">更新日志</a></li>
       <li><a href="index.html#history">历史版本</a></li>
-      <li><a href="index.html#contact">联系反馈</a></li>
+      <li><a href="index.html#feedback">联系反馈</a></li>
       <li><a href="index.html#download">下载</a></li>
     </ul>
     <p class="foot-fine">
-      道心衍灵 · Tao Heart Nurture Spirit —— 安卓单机修仙游戏。本页内容对应 0.0.25 已实装系统，未实装内容不在此介绍。
+      道心衍灵 · Tao Heart Nurture Spirit —— 安卓单机修仙游戏。本页内容对应 0.0.33 已实装系统，未实装内容不在此介绍。
     </p>
   </div>
 </footer>

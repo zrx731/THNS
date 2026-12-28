@@ -554,7 +554,7 @@ footer{
   position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
   background:var(--ink-3);color:var(--text-on-dark);
   border:1px solid var(--hairline-dark);
-  padding:12px 22px;border-radius:980px;font-size:14px;
+  padding:12px 20px;border-radius:18px;font-size:14px;line-height:1.55;
   opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
   z-index:200;max-width:88vw;text-align:center;
 }
@@ -1354,14 +1354,15 @@ body{animation:thns-pg-fade .42s ease-out both}
       <div class="spec-row"><dt>技术栈</dt><dd>Kotlin · Jetpack Compose · OpenGL ES · 端侧 llama.cpp</dd></div>
     </dl>
     <div class="apk-note reveal">
-      <p>点击下方按钮下载安卓 APK 安装包（GitHub Release 官方资产，525,026,519 字节，SHA-256 与包体信息见变更说明），提供国内加速镜像与官方直链两种方式。游戏为纯本地运行的单机应用，下载后拷入安卓设备（或在手机上直接打开）即可安装。</p>
+      <p>点击下方按钮下载安卓 APK 安装包（GitHub Release 官方资产，525,026,519 字节，SHA-256 与包体信息见变更说明），提供国内加速、备用跳转与官方直链三种方式。游戏为纯本地运行的单机应用，下载后拷入安卓设备（或在手机上直接打开）即可安装。</p>
       <div class="apk-actions">
         <a class="btn btn-primary" data-mirror="latest" href="https://ghproxy.io/https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">国内加速下载</a>
+        <a class="btn btn-ghost" data-mirror-alt="latest" href="https://ghfast.top/https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk" title="ghfast.top 跳转至 ghproxy.io（非独立线路）">备用加速</a>
         <a class="btn btn-ghost" data-download="latest" href="https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">GitHub 官方下载</a>
         <a class="btn btn-ghost" href="https://github.com/zrx731/THNS/releases/tag/v0.0.33" target="_blank" rel="noopener">Release 页面</a>
       </div>
       <div class="mirror-block">
-        <p class="mirror-hint">国内公共加速通道经第三方镜像转发 GitHub Release 资产；遇失效或限速请改用 GitHub 官方直链。</p>
+        <p class="mirror-hint">国内公共加速经第三方镜像转发 GitHub Release 资产；备用加速 ghfast.top 当前为 ghproxy.io 的跳转别名，并非独立线路。遇失效、无法解析或限速请改用 GitHub 官方直链。</p>
       </div>
     </div>
 
@@ -1370,7 +1371,7 @@ body{animation:thns-pg-fade .42s ease-out both}
       <div class="hist-section-head head-center">
         <p class="eyebrow">历史版本</p>
         <h3 class="headline" style="font-size:24px;margin-bottom:6px">历史版本下载</h3>
-        <p class="intro" style="font-size:14px">点击版本行可展开或收起说明；下列版本的安装包均取自 GitHub Release 官方资产，可点“加速下载”走镜像转发，或“官方”走 GitHub 直链获取对应资源。更早版本不再在站内挂载，如需回退请另行联系作者。</p>
+        <p class="intro" style="font-size:14px">点击版本行可展开或收起说明；下列版本的安装包均取自 GitHub Release 官方资产，可点“加速下载”走主镜像、“备用加速”走 ghfast.top 跳转别名，或“官方”走 GitHub 直链获取对应资源。更早版本不再在站内挂载，如需回退请另行联系作者。</p>
       </div>
       <div class="hist-list">
         <div class="hist-row">
@@ -1382,6 +1383,7 @@ body{animation:thns-pg-fade .42s ease-out both}
             </button>
             <div class="hist-actions">
               <a class="btn btn-primary" data-mirror="THNS-0.0.33.apk" href="https://ghproxy.io/https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">加速下载</a>
+              <a class="btn btn-ghost" data-mirror-alt="THNS-0.0.33.apk" href="https://ghfast.top/https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk" title="ghfast.top 跳转至 ghproxy.io（非独立线路）">备用加速</a>
               <a class="btn btn-ghost" data-download="THNS-0.0.33.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.33/THNS-0.0.33-release.apk">官方</a>
             </div>
           </div>
@@ -1398,6 +1400,7 @@ body{animation:thns-pg-fade .42s ease-out both}
             </button>
             <div class="hist-actions">
               <a class="btn btn-primary" data-mirror="THNS-0.0.32.apk" href="https://ghproxy.io/https://github.com/zrx731/THNS/releases/download/v0.0.32/THNS-0.0.32-release.apk">加速下载</a>
+              <a class="btn btn-ghost" data-mirror-alt="THNS-0.0.32.apk" href="https://ghfast.top/https://github.com/zrx731/THNS/releases/download/v0.0.32/THNS-0.0.32-release.apk" title="ghfast.top 跳转至 ghproxy.io（非独立线路）">备用加速</a>
               <a class="btn btn-ghost" data-download="THNS-0.0.32.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.32/THNS-0.0.32-release.apk">官方</a>
             </div>
           </div>
@@ -1414,6 +1417,7 @@ body{animation:thns-pg-fade .42s ease-out both}
             </button>
             <div class="hist-actions">
               <a class="btn btn-primary" data-mirror="THNS-0.0.31.apk" href="https://ghproxy.io/https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">加速下载</a>
+              <a class="btn btn-ghost" data-mirror-alt="THNS-0.0.31.apk" href="https://ghfast.top/https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk" title="ghfast.top 跳转至 ghproxy.io（非独立线路）">备用加速</a>
               <a class="btn btn-ghost" data-download="THNS-0.0.31.apk" href="https://github.com/zrx731/THNS/releases/download/v0.0.31/THNS-0.0.31-release.apk">官方</a>
             </div>
           </div>
@@ -1511,11 +1515,11 @@ body{animation:thns-pg-fade .42s ease-out both}
   /* ---- Toast（原样保留） ---- */
   var toast = document.getElementById('toast');
   var toastTimer = null;
-  function showToast(msg){
+  function showToast(msg, ms){
     toast.textContent = msg;
     toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, ms || 2600);
   }
 
   /* ---- 下载：统一指向 GitHub Release 官方资产 ---- */
@@ -1526,15 +1530,41 @@ body{animation:thns-pg-fade .42s ease-out both}
     "THNS-0.0.32.apk": GH_DOWNLOAD + "/v0.0.32/THNS-0.0.32-release.apk",
     "THNS-0.0.31.apk": GH_DOWNLOAD + "/v0.0.31/THNS-0.0.31-release.apk"
   };
-  var MIRROR_PREFIX = "https://ghproxy.io/";
+  var mirrors = (window.SITE_CONFIG && window.SITE_CONFIG.downloadMirrors) || [];
+  var MIRROR_PREFIX = mirrors[0] || "https://ghproxy.io/";
+  var ALT_MIRROR_PREFIX = mirrors[1] || "https://ghfast.top/";
   function ghAssetUrl(spec) { return GH_ASSETS[spec] || GH_ASSETS["latest"]; }
+  var mirrorTimer = null;
+  function clearMirrorTimer() {
+    if (mirrorTimer) { clearTimeout(mirrorTimer); mirrorTimer = null; }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) clearMirrorTimer();
+  });
   document.querySelectorAll("a[data-download]").forEach(function (a) {
     var spec = a.getAttribute("data-download") || "latest";
     a.href = ghAssetUrl(spec);
+    a.addEventListener("click", clearMirrorTimer);
   });
   document.querySelectorAll("a[data-mirror]").forEach(function (a) {
     var spec = a.getAttribute("data-mirror") || "latest";
     a.href = MIRROR_PREFIX + ghAssetUrl(spec);
+    a.addEventListener("click", function () {
+      clearMirrorTimer();
+      mirrorTimer = setTimeout(function () {
+        if (document.visibilityState === "visible") {
+          showToast("主加速可能较慢或失效，请改用备用加速或 GitHub 官方下载", 9000);
+        }
+      }, 10000);
+    });
+  });
+  document.querySelectorAll("a[data-mirror-alt]").forEach(function (a) {
+    var spec = a.getAttribute("data-mirror-alt") || "latest";
+    a.href = ALT_MIRROR_PREFIX + ghAssetUrl(spec);
+    a.addEventListener("click", function () {
+      clearMirrorTimer();
+      showToast("备用加速由 ghfast.top 跳转至 ghproxy.io；如无响应请用 GitHub 官方下载", 7000);
+    });
   });
   /* ---- 滚动入场 reveal：仅在支持 IO 且非 reduced-motion 时启用（默认元素全部可见） ---- */
   if (supportsIO && !reduceMotion) {
